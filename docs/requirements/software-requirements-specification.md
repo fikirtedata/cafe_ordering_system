@@ -69,3 +69,43 @@ The system has four main user classes:
 - Adds, edits, and removes menu items.
 - Updates item prices, ingredients, and preparation times.
 - Manages menu availability.
+## 3. Functional Requirements
+
+### 3.1 Customer Requirements
+
+- FR-01: The system shall allow customers to access the digital menu by scanning a table-specific QR code.
+- FR-02: The system shall display available food and drink items.
+- FR-03: The system shall allow customers to select menu items.
+- FR-04: The system shall allow customers to specify special instructions.
+- FR-05: The system shall display an order summary before confirmation.
+- FR-06: The system shall allow customers to confirm orders.
+- FR-07: The system shall allow customers to track their active order status.
+- FR-08: The system shall allow customers to submit complaints.
+- FR-09: The system shall allow customers to view complaint status and manager responses.
+
+### 3.2 Chef Requirements
+
+- FR-10: The system shall display a shared queue of unclaimed orders.
+- FR-11: The system shall display the oldest unclaimed order first.
+- FR-12: The system shall allow chefs to claim orders.
+- FR-13: The system shall assign claimed orders to the responsible chef.
+- FR-14: The system shall start the preparation timer when a chef marks an order as being prepared.
+- FR-15: The system shall allow chefs to mark orders as ready.
+- FR-16: The system shall support multiple chefs preparing different orders simultaneously.
+
+### 3.3 Waitress Requirements
+
+- FR-17: The system shall notify waitresses when orders are ready.
+- FR-18: The system shall display ready orders and their table numbers.
+- FR-19: The system shall allow waitresses to mark orders as delivered.
+
+### 3.4 Manager Requirements
+
+- FR-20: The system shall provide a dashboard displaying all orders and their statuses.
+- FR-21: The system shall notify the manager when preparation exceeds the expected time.
+- FR-22: The system shall allow the manager to monitor staff activities.
+- FR-23: The system shall allow the manager to manage staff accounts.
+- FR-24: The system shall allow the manager to add, edit, and remove menu items.
+- FR-25: The system shall allow the manager to update menu prices and preparation times.
+- FR-26: The system shall allow the manager to manage menu item availability.
+- FR-27: The system shall allow the manager to review and respond to complaints.
