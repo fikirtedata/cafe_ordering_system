@@ -20,3 +20,12 @@ The first version will be a mobile-first online application.
 Payment integration is still under investigation and will be decided later.
 
 Table occupancy management is excluded from the current version.
+## 2. Overall Description
+
+### 2.1 Product Perspective
+
+The Café Ordering and Management System is an online application designed to support the ordering and operational activities of a café.
+
+Customers interact with the system through their mobile phones by scanning QR codes placed on café tables.
+
+The system connects customers, chefs, waitresses, and the manager through a shared platform.
