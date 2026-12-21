@@ -109,3 +109,17 @@ The system has four main user classes:
 - FR-25: The system shall allow the manager to update menu prices and preparation times.
 - FR-26: The system shall allow the manager to manage menu item availability.
 - FR-27: The system shall allow the manager to review and respond to complaints.
+## 4. Non-Functional Requirements
+
+### 4.1 Performance
+- NFR-01: The system shall load the digital menu within 3 seconds under normal network conditions.
+
+### 4.2 Security
+- NFR-02: The system shall prevent unauthorized users from accessing customer and staff information.
+
+### 4.3 Reliability
+- NFR-03: The system shall ensure that successfully confirmed orders are stored without being lost due to transaction failures.
+- NFR-04: The system shall handle failed transactions without saving incomplete orders.
+### 4.4 Usability
+- NFR-05: The system shall allow customers to browse the menu and place orders without creating an account or providing personal information.
+- NFR-06: The system shall provide a simple, mobile-friendly interface that customers can navigate easily.
