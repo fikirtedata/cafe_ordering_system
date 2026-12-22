@@ -296,3 +296,50 @@ The system has four main user classes:
 - A waitress must mark an order as Delivered after completing delivery.
 - Ready orders waiting for delivery are assigned in FIFO order.
 - Only the assigned waitress can mark the order as Delivered.
+### 5.4 Use Case: Manage Café Operations
+
+**Use Case ID:** UC-04
+
+**Primary Actor:** Manager
+
+**Supporting Actors:** Customer, Chef, Waitress
+
+**Goal:** Allow the manager to monitor café operations, manage staff and menu items, and handle customer complaints.
+
+**Preconditions:**
+- Manager has an active account.
+- Manager is authenticated and logged in.
+
+**Main Flow:**
+
+1. Manager logs into the management dashboard.
+2. System displays all current orders and their statuses.
+3. Manager views the chef assigned to each order.
+4. Manager monitors waitress assignments and availability.
+5. System notifies the manager when an order exceeds its expected preparation time.
+6. Manager reviews late-order notifications and decides what action to take.
+7. Manager can add, edit, or deactivate staff accounts.
+8. Manager can add, edit, or remove menu items.
+9. Manager can update menu item prices, ingredients, and expected preparation times.
+10. Manager can temporarily mark menu items as unavailable.
+11. Manager reviews customer complaints.
+12. Manager responds to customer complaints.
+13. System notifies the customer when the manager submits a response.
+
+**Alternative Flow A: Late Order**
+
+1. System detects that an order has exceeded its expected preparation time.
+2. System sends a notification to the manager.
+3. Manager reviews the order and its assigned chef.
+4. Manager decides what action is necessary.
+
+**Alternative Flow B: Customer Complaint**
+
+1. Customer submits a complaint.
+2. System forwards the complaint to the manager.
+3. Manager reviews the complaint.
+4. Manager submits a response.
+5. System updates the complaint status and notifies the customer.
+6. Customer can view the manager's response and complaint status.
+
+**Postconditions
