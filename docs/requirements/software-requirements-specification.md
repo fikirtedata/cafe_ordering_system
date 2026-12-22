@@ -189,3 +189,60 @@ The system has four main user classes:
 - Orders are displayed in the chef queue using FIFO (First In, First Out).
 - Customers cannot modify or cancel confirmed orders.
 - Only authorized staff can access staff interfaces.
+### 5.2 Use Case: Claim and Prepare an Order
+
+**Use Case ID:** UC-02
+
+**Primary Actor:** Chef
+
+**Supporting Actors:** Manager, Waitress
+
+**Goal:** Allow chefs to claim orders, prepare food, and update order statuses.
+
+**Preconditions:**
+- Chef is logged in.
+- At least one paid, unclaimed order is available.
+- The order is in Pending status.
+
+**Main Flow:**
+
+1. Chef opens the shared order queue.
+2. System displays unclaimed orders in FIFO order, with the oldest order first.
+3. Chef selects the oldest unclaimed order.
+4. Chef attempts to claim the order.
+5. System checks whether the order has already been claimed.
+6. System assigns the order to the chef.
+7. System changes the order status to Being Prepared.
+8. System starts the preparation timer.
+9. Chef prepares the order.
+10. Chef marks the order as Ready.
+11. System updates the order status to Ready.
+12. System notifies the waitress.
+13. System updates the manager's dashboard.
+
+**Alternative Flow A: Order Already Claimed**
+
+1. Another chef claims the order before the current chef.
+2. System informs the current chef that the order has already been taken.
+3. System refreshes the shared queue.
+4. Chef selects the next oldest unclaimed order.
+
+**Alternative Flow B: Preparation Exceeds Expected Time**
+
+1. System detects that the preparation time has exceeded the expected time.
+2. System sends a late-order notification to the manager.
+3. Manager reviews the situation and decides what action to take.
+4. Chef continues preparing the order unless an authorized intervention changes the situation.
+
+**Postconditions:**
+- The order is assigned to a chef.
+- The order status is Ready when preparation is completed.
+- The waitress receives a notification.
+- The manager can monitor the updated order status.
+
+**Business Rules:**
+- Chefs must claim the oldest unclaimed order first.
+- An order can only be assigned to one chef.
+- A chef may prepare multiple orders simultaneously.
+- Each order has an independent preparation timer.
+- Only the assigned chef can update the order to Ready.
