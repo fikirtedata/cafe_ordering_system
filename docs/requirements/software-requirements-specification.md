@@ -246,3 +246,53 @@ The system has four main user classes:
 - A chef may prepare multiple orders simultaneously.
 - Each order has an independent preparation timer.
 - Only the assigned chef can update the order to Ready.
+### 5.3 Use Case: Deliver an Order
+
+**Use Case ID:** UC-03
+
+**Primary Actor:** Waitress
+
+**Supporting Actors:** Chef, Manager, Customer
+
+**Goal:** Ensure that prepared orders are assigned to available waitresses and delivered to the correct tables.
+
+**Preconditions:**
+- Waitress is logged in.
+- An order has been marked as Ready by a chef.
+- The order has not yet been assigned to another waitress.
+
+**Main Flow:**
+
+1. Chef marks an order as Ready.
+2. System updates the order status to Ready.
+3. System checks the availability of waitresses.
+4. System identifies an available waitress.
+5. System automatically assigns the ready order to that waitress.
+6. System notifies the assigned waitress.
+7. Waitress views the order details and table number.
+8. Waitress delivers the food to the corresponding table.
+9. Waitress marks the order as Delivered.
+10. System updates the order status to Delivered.
+11. System updates the manager's dashboard and customer's order-tracking page.
+12. System marks the waitress as available for another delivery.
+
+**Alternative Flow A: No Waitress Available**
+
+1. System checks the availability of waitresses.
+2. System finds that all waitresses are busy.
+3. System keeps the ready order in the waiting queue.
+4. When a waitress becomes available, the system assigns the oldest waiting ready order to that waitress.
+5. The assigned waitress receives a notification.
+
+**Postconditions:**
+- The order is marked as Delivered.
+- The customer can see the updated order status.
+- The manager can monitor the delivery status.
+- The waitress becomes available for another order.
+
+**Business Rules:**
+- Only the system can automatically assign ready orders to waitresses.
+- A waitress cannot receive another delivery assignment while marked as busy.
+- A waitress must mark an order as Delivered after completing delivery.
+- Ready orders waiting for delivery are assigned in FIFO order.
+- Only the assigned waitress can mark the order as Delivered.
