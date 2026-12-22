@@ -123,3 +123,69 @@ The system has four main user classes:
 ### 4.4 Usability
 - NFR-05: The system shall allow customers to browse the menu and place orders without creating an account or providing personal information.
 - NFR-06: The system shall provide a simple, mobile-friendly interface that customers can navigate easily.
+ ## 5. Use Case Descriptions
+
+### 5.1 Use Case: Place an Order
+
+**Use Case ID:** UC-01
+
+**Primary Actor:** Customer
+
+**Supporting Actors:** Chef, Manager, Payment Service (external system; integration to be determined)
+
+**Goal:** Allow customers to select food and drinks, confirm their order, and complete payment.
+
+**Preconditions:**
+- The customer is at a café table with a valid QR code.
+- The system is accessible.
+- The selected menu items are available.
+
+**Main Flow:**
+
+1. Customer scans the QR code assigned to the table.
+2. System identifies the table.
+3. System displays the digital menu.
+4. Customer selects food and drinks.
+5. Customer specifies the quantity of each item.
+6. Customer adds special instructions or customizations, if needed.
+7. System checks the availability of selected items.
+8. System displays the order summary and total amount.
+9. Customer reviews and confirms the order.
+10. System initiates the payment process.
+11. Customer completes payment.
+12. System records the successful payment.
+13. System saves the order with the status Pending.
+14. System adds the order to the shared chef queue.
+15. System makes the order visible on the manager's dashboard.
+16. System displays an order confirmation to the customer.
+
+**Alternative Flow A: Unavailable Items**
+
+1. System detects that one or more selected items are unavailable.
+2. System informs the customer which items are unavailable.
+3. System removes the unavailable items from the order summary.
+4. System recalculates the total amount.
+5. Customer reviews the updated order.
+6. Customer confirms the revised order.
+
+**Alternative Flow B: Payment Failure**
+
+1. Payment attempt fails.
+2. System informs the customer that payment was unsuccessful.
+3. System keeps the order in Pending Payment status.
+4. Customer can retry payment.
+5. After successful payment, the system records the payment and changes the order status to Pending.
+6. The order enters the chef's queue.
+
+**Postconditions:**
+- A successfully paid order is saved in the system.
+- The order has a unique order number.
+- The order status is Pending.
+- The chef can see the order in the shared queue.
+- The manager can see the order on the management dashboard.
+
+**Business Rules:**
+- Only successfully paid orders enter the chef's queue.
+- Orders are displayed in the chef queue using FIFO (First In, First Out).
+- Customers cannot modify or cancel confirmed orders.
+- Only authorized staff can access staff interfaces.
